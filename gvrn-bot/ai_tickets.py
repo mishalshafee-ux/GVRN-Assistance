@@ -525,15 +525,21 @@ class AITicketAssistant(commands.Cog):
 
             timeout = aiohttp.ClientTimeout(total=30)
 
-            async with aiohttp.ClientSession(timeout=timeout) as session:
+            request_headers = {
+                "Authorization": f"Bearer {self.api_key.strip()}",
+                "Content-Type": "application/json",
+                "HTTP-Referer": "https://gvrn.wispbyte.app",
+                "X-Title": "OGVRN Discord Assistant",
+            }
+
+            print("OpenRouter authorization patch active.")
+
+            async with aiohttp.ClientSession(
+                timeout=timeout,
+                headers=request_headers,
+            ) as session:
                 async with session.post(
                     "https://openrouter.ai/api/v1/chat/completions",
-                    headers={
-                        "Authorization": f"Bearer {self.api_key.strip()}",
-                        "Content-Type": "application/json",
-                        "HTTP-Referer": "https://gvrn.wispbyte.app",
-                        "X-Title": "OGVRN Discord Assistant",
-                    },
                     json=payload,
                 ) as response:
                     data = await response.json(content_type=None)
