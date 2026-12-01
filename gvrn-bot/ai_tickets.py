@@ -186,7 +186,7 @@ class AITicketAssistant(commands.Cog):
         self.api_key = api_key
         print(
             "OpenRouter API key configured: "
-            f"{bool(self.api_key)}"
+            f"{bool(self.api_key)}, length={len(self.api_key)}"
         )
 
     @commands.Cog.listener()
